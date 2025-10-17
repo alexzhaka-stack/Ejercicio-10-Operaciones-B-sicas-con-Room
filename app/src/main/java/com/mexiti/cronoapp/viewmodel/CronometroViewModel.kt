@@ -19,17 +19,17 @@ import javax.inject.Inject
 class CronometroViewModel @Inject constructor(
     private val repository: CronosRepository) :ViewModel()  {
 
-        var state by mutableStateOf(CronoState())
-            private set
-        var cronoJob by mutableStateOf<Job?>(null)
-            private set
-        var time by mutableStateOf(0L)
-            private set
+    var state by mutableStateOf(CronoState())
+        private set
+    var cronoJob by mutableStateOf<Job?>(null)
+        private set
+    var time by mutableStateOf(0L)
+        private set
 
     fun getCronoById(id:Long){
         viewModelScope.launch(Dispatchers.IO) {
             repository.getCronByID(id).collect{
-             item ->
+                    item ->
                 if(item !=  null){
                     time = item.crono
                     state = state.copy(title = item.title)

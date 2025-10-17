@@ -41,7 +41,7 @@ fun ContentAddView(it:PaddingValues,
                    navController: NavController,
                    cronometroVM: CronometroViewModel,
                    dataVM:DataViewModel
-                   ){
+){
     val state = cronometroVM.state
     LaunchedEffect(key1 = state.cronometroActivo ){
         cronometroVM.cronos()
@@ -59,23 +59,23 @@ fun ContentAddView(it:PaddingValues,
             fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.Center,
             modifier = Modifier.padding(vertical = 16.dp)
-            ) {
+        ) {
             CircleButton(icon = painterResource(id = R.drawable.play_arrow_24),
-                    //Enable Cronom State
+                //Enable Cronom State
                 enabled = !state.cronometroActivo
             ) {
                 //Start cronomVM.iniciar()
                 cronometroVM.iniciar()
             }
             CircleButton(icon = painterResource(id = R.drawable.pause_24),
-                    //State pause
+                //State pause
                 enabled = state.cronometroActivo
             ) {
                 //Start cronomVM.pausar()
                 cronometroVM.pausar()
             }
             CircleButton(icon = painterResource(id = R.drawable.stop_24),
-                    // State inactivo
+                // State inactivo
                 enabled = !state.cronometroActivo
 
             ) {
@@ -83,8 +83,8 @@ fun ContentAddView(it:PaddingValues,
                 cronometroVM.detener()
             }
             CircleButton(icon = painterResource(id = R.drawable.save_24),
-                    //state Save
-                    enabled = state.showSaveButton
+                //state Save
+                enabled = state.showSaveButton
             ) {
                 //Start cronomVM.showTextField()
                 cronometroVM.showTextField()
@@ -102,12 +102,12 @@ fun ContentAddView(it:PaddingValues,
                 dataVM.addCrono(
                     Cronos(title = state.title,
                         crono = cronometroVM.time
-                        )
+                    )
                 )
                 cronometroVM.detener()
                 navController.popBackStack()
             }) {
-                    Text(text = "Guardar")
+                Text(text = "Guardar")
             }
 
         }
@@ -121,7 +121,7 @@ fun ContentAddView(it:PaddingValues,
 fun AddView(navController: NavController,
             cronometroVM: CronometroViewModel,
             dataVM: DataViewModel
-            ){
+){
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -135,7 +135,7 @@ fun AddView(navController: NavController,
                     }
                 }
             )
-            
+
         }
     ) {
         ContentAddView(it = it, navController = navController,cronometroVM, dataVM )
